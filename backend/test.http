@@ -1,0 +1,716 @@
+POST http://localhost:5000/api/ideas
+Content-Type: application/json
+
+{
+    "title": "Smart Campus Waste Management",
+    "description": "A system to improve waste collection on campus.",
+    "category": "Environment",
+    "requiredSkills": ["Web Development", "IoT"],
+    "technologyStack": ["React", "Node.js", "MongoDB"],
+    "problemStatement": "Campus waste bins are not monitored efficiently.",
+    "expectedOutcome": "Improve waste collection and reduce overflowing bins."
+}
+
+### Create Student
+
+POST http://localhost:5000/api/students
+Content-Type: application/json
+
+{
+    "first_name": "Deepak",
+    "last_name": "Raja",
+    "email": "deepak@example.com",
+    "password": "test123",
+    "phone": "9876543210",
+    "department": "Computer Science",
+    "year": 3,
+    "skills": "Java, JavaScript, Database",
+    "bio": "Computer science student interested in software development.",
+    "profile_photo": "profile.jpg"
+}
+
+### Create Mentor
+
+POST http://localhost:5000/api/mentors
+Content-Type: application/json
+
+{
+    "first_name": "Arun",
+    "last_name": "Kumar",
+    "email": "arun@example.com",
+    "password": "test123",
+    "phone": "9876543210",
+    "expertise": "Software Development",
+    "organization": "ABC Technologies",
+    "designation": "Senior Developer",
+    "experience": 8,
+    "bio": "Experienced software developer and mentor.",
+    "profile_photo": "mentor.jpg"
+}
+
+### Create Collaboration Request
+
+POST http://localhost:5000/api/collaboration-requests
+Content-Type: application/json
+
+{
+    "idea_id": "6a8edbf51987e45269b537e1",
+    "student_id": 1,
+    "request_message": "I am interested in joining this project and can contribute to the web development part."
+}
+
+### Create Team
+
+POST http://localhost:5000/api/teams
+Content-Type: application/json
+
+{
+    "idea_id": "6a8edbf51987e45269b537e1",
+    "team_name": "Smart Campus Team",
+    "team_description": "Team working on the Smart Campus Waste Management idea."
+}
+
+### Add Team Member
+
+POST http://localhost:5000/api/team-members
+Content-Type: application/json
+
+{
+    "team_id": 1,
+    "student_id": 1,
+    "role": "Web Developer"
+}
+
+### Create Progress
+
+POST http://localhost:5000/api/progress
+Content-Type: application/json
+
+{
+    "team_id": 1,
+    "milestone": "Backend Development",
+    "completion_percentage": 40,
+    "status": "In Progress"
+}
+
+### Create Feedback
+
+POST http://localhost:5000/api/feedback
+Content-Type: application/json
+
+{
+    "mentor_id": 1,
+    "team_id": 1,
+    "comments": "The team is making good progress.",
+    "suggestions": "Improve the database integration and testing.",
+    "rating": 4
+}
+
+### Create Notification
+
+POST http://localhost:5000/api/notifications
+Content-Type: application/json
+
+{
+    "student_id": 1,
+    "mentor_id": 1,
+    "title": "Feedback Received",
+    "message": "Your mentor has provided feedback on your team progress.",
+    "notification_type": "Feedback"
+}
+
+### Create Privacy Settings
+
+POST http://localhost:5000/api/privacy-settings
+Content-Type: application/json
+
+{
+    "idea_id": "6a8edbf51987e45269b537e1",
+    "visibility": "Public",
+    "collaboration_allowed": true,
+    "allow_feedback": true
+}
+
+### Get All Students
+
+GET http://localhost:5000/api/students
+
+### Get All Ideas
+
+GET http://localhost:5000/api/ideas
+
+### Get All Mentors
+
+GET http://localhost:5000/api/mentors
+
+### Get All Collaboration Requests
+
+GET http://localhost:5000/api/collaboration-requests
+
+### Get All Teams
+
+GET http://localhost:5000/api/teams
+
+### Get All Team Members
+
+GET http://localhost:5000/api/team-members
+
+### Get All Progress
+
+GET http://localhost:5000/api/progress
+
+### Get All Feedback
+
+GET http://localhost:5000/api/feedback
+
+### Get All Notifications
+
+GET http://localhost:5000/api/notifications
+
+### Get All Privacy Settings
+
+GET http://localhost:5000/api/privacy-settings
+
+### Register New Student
+
+POST http://localhost:5000/api/students
+Content-Type: application/json
+
+{
+    "first_name": "Test",
+    "last_name": "Student",
+    "email": "newstudent@example.com",
+    "password": "test123",
+    "phone": "9999999999",
+    "department": "Computer Science",
+    "year": 3,
+    "skills": "Java, JavaScript",
+    "bio": "Student testing registration.",
+    "profile_photo": "profile.jpg"
+}
+
+### Student Login
+
+POST http://localhost:5000/api/login
+Content-Type: application/json
+
+{
+    "email": "newstudent@example.com",
+    "password": "test123"
+}
+
+### Student Login - Wrong Password
+
+POST http://localhost:5000/api/login
+Content-Type: application/json
+
+{
+    "email": "newstudent@example.com",
+    "password": "wrongpassword"
+}
+
+### Student Login
+
+POST http://localhost:5000/api/login
+Content-Type: application/json
+
+{
+    "email": "newstudent@example.com",
+    "password": "test123"
+}
+
+### Get Students - No Token
+
+GET http://localhost:5000/api/students
+
+### Get Students - With Token
+
+GET http://localhost:5000/api/students
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdHVkZW50X2lkIjoyLCJlbWFpbCI6Im5ld3N0dWRlbnRAZXhhbXBsZS5jb20iLCJyb2xlIjoic3R1ZGVudCIsImlhdCI6MTc4NzkwMzQyNiwiZXhwIjoxNzg3OTA3MDI2fQ.vXolMrpl7enf-O_7Pta_jT1VkhnpBceaAfTPOV-VZIA
+### Create New Mentor
+
+POST http://localhost:5000/api/mentors
+Content-Type: application/json
+
+{
+    "first_name": "Test",
+    "last_name": "Mentor",
+    "email": "newmentor@example.com",
+    "password": "test123",
+    "phone": "9999999999",
+    "expertise": "Software Development",
+    "organization": "ABC Technologies",
+    "designation": "Senior Developer",
+    "experience": 8,
+    "bio": "Experienced software developer and mentor.",
+    "profile_photo": "mentor.jpg"
+}
+
+### Mentor Login
+
+POST http://localhost:5000/api/mentor-login
+Content-Type: application/json
+
+{
+    "email": "newmentor@example.com",
+    "password": "test123"
+}
+
+### Mentor Login - Wrong Password
+
+POST http://localhost:5000/api/mentor-login
+Content-Type: application/json
+
+{
+    "email": "newmentor@example.com",
+    "password": "wrongpassword"
+}
+
+### Get all mentors with JWT
+
+GET http://localhost:5000/api/mentors
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJtZW50b3JfaWQiOjIsImVtYWlsIjoibmV3bWVudG9yQGV4YW1wbGUuY29tIiwicm9sZSI6Im1lbnRvciIsImlhdCI6MTc4Nzg0NDk2NSwiZXhwIjoxNzg3ODQ4NTY1fQ.gV76q63_cU1SRzLO6beUjYRp-tNTY9cOj6oprNvzr2Q
+
+### Create Collaboration Request
+
+POST http://localhost:5000/api/collaboration-requests
+Authorization: Bearer YOUR_STUDENT_TOKEN
+Content-Type: application/json
+
+{
+    "idea_id": "6a8edbf51987e45269b537e1",
+    "student_id": 2,
+    "request_message": "I am interested in joining this project."
+}
+
+### Create Collaboration Request
+
+POST http://localhost:5000/api/collaboration-requests
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdHVkZW50X2lkIjoyLCJlbWFpbCI6Im5ld3N0dWRlbnRAZXhhbXBsZS5jb20iLCJyb2xlIjoic3R1ZGVudCIsImlhdCI6MTc4Nzg0NTczOCwiZXhwIjoxNzg3ODQ5MzM4fQ.mBqvUZRy_1HHjJy1zHkS3TIUNYBd1M5bfuIPr-NwZys
+
+Content-Type: application/json
+
+{
+    "idea_id": "6a8edbf51987e45269b537e1",
+    "student_id": 1,
+    "request_message": "I am interested in joining this project and can contribute to the web development part."
+}
+
+### Get Collaboration Requests - No Token
+
+GET http://localhost:5000/api/collaboration-requests
+
+### Get Collaboration Requests - With Token
+
+GET http://localhost:5000/api/collaboration-requests
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdHVkZW50X2lkIjoyLCJlbWFpbCI6Im5ld3N0dWRlbnRAZXhhbXBsZS5jb20iLCJyb2xlIjoic3R1ZGVudCIsImlhdCI6MTc4Nzg0NTczOCwiZXhwIjoxNzg3ODQ5MzM4fQ.mBqvUZRy_1HHjJy1zHkS3TIUNYBd1M5bfuIPr-NwZys
+
+### Create Team - No Token
+
+POST http://localhost:5000/api/teams
+Content-Type: application/json
+
+{
+    "idea_id": "6a8edbf51987e45269b537e1",
+    "team_name": "Test Team",
+    "team_description": "Team for testing authentication."
+}
+
+### Create Team - With Token
+
+### Create Team - With Token
+
+POST http://localhost:5000/api/teams
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdHVkZW50X2lkIjoyLCJlbWFpbCI6Im5ld3N0dWRlbnRAZXhhbXBsZS5jb20iLCJyb2xlIjoic3R1ZGVudCIsImlhdCI6MTc4Nzg0NTczOCwiZXhwIjoxNzg3ODQ5MzM4fQ.mBqvUZRy_1HHjJy1zHkS3TIUNYBd1M5bfuIPr-NwZys
+
+Content-Type: application/json
+
+{
+    "idea_id": "6a8edbf51987e45269b537e1",
+    "team_name": "Test Team",
+    "team_description": "Team for testing authentication."
+}
+
+### Get Teams - No Token
+
+GET http://localhost:5000/api/teams
+
+### Get Teams - With Token
+
+GET http://localhost:5000/api/teams
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdHVkZW50X2lkIjoyLCJlbWFpbCI6Im5ld3N0dWRlbnRAZXhhbXBsZS5jb20iLCJyb2xlIjoic3R1ZGVudCIsImlhdCI6MTc4Nzg0NTczOCwiZXhwIjoxNzg3ODQ5MzM4fQ.mBqvUZRy_1HHjJy1zHkS3TIUNYBd1M5bfuIPr-NwZys
+
+### Add Team Member - No Token
+
+POST http://localhost:5000/api/team-members
+Content-Type: application/json
+
+{
+    "team_id": 2,
+    "student_id": 2,
+    "role": "Developer"
+}
+
+### Add Team Member - With Token
+
+POST http://localhost:5000/api/team-members
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdHVkZW50X2lkIjoyLCJlbWFpbCI6Im5ld3N0dWRlbnRAZXhhbXBsZS5jb20iLCJyb2xlIjoic3R1ZGVudCIsImlhdCI6MTc4Nzg0NTczOCwiZXhwIjoxNzg3ODQ5MzM4fQ.mBqvUZRy_1HHjJy1zHkS3TIUNYBd1M5bfuIPr-NwZys
+Content-Type: application/json
+
+{
+    "team_id": 2,
+    "student_id": 2,
+    "role": "Developer"
+}
+
+### Get Team Members - No Token
+
+GET http://localhost:5000/api/team-members
+
+### Get Team Members - With Token
+
+GET http://localhost:5000/api/team-members
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdHVkZW50X2lkIjoyLCJlbWFpbCI6Im5ld3N0dWRlbnRAZXhhbXBsZS5jb20iLCJyb2xlIjoic3R1ZGVudCIsImlhdCI6MTc4Nzg0NTczOCwiZXhwIjoxNzg3ODQ5MzM4fQ.mBqvUZRy_1HHjJy1zHkS3TIUNYBd1M5bfuIPr-NwZys
+
+### Create Progress - No Token
+
+POST http://localhost:5000/api/progress
+Content-Type: application/json
+
+{
+    "team_id": 2,
+    "milestone": "Backend Development",
+    "completion_percentage": 50,
+    "status": "In Progress"
+}
+
+### Create Progress - With Token
+
+POST http://localhost:5000/api/progress
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdHVkZW50X2lkIjoyLCJlbWFpbCI6Im5ld3N0dWRlbnRAZXhhbXBsZS5jb20iLCJyb2xlIjoic3R1ZGVudCIsImlhdCI6MTc4Nzg0NTczOCwiZXhwIjoxNzg3ODQ5MzM4fQ.mBqvUZRy_1HHjJy1zHkS3TIUNYBd1M5bfuIPr-NwZys
+Content-Type: application/json
+
+{
+    "team_id": 2,
+    "milestone": "Backend Development",
+    "completion_percentage": 50,
+    "status": "In Progress"
+}
+
+### Get Progress - No Token
+
+GET http://localhost:5000/api/progress
+
+### Get Progress - With Token
+
+GET http://localhost:5000/api/progress
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdHVkZW50X2lkIjoyLCJlbWFpbCI6Im5ld3N0dWRlbnRAZXhhbXBsZS5jb20iLCJyb2xlIjoic3R1ZGVudCIsImlhdCI6MTc4Nzg0NTczOCwiZXhwIjoxNzg3ODQ5MzM4fQ.mBqvUZRy_1HHjJy1zHkS3TIUNYBd1M5bfuIPr-NwZys
+
+### Create Feedback - No Token
+
+POST http://localhost:5000/api/feedback
+Content-Type: application/json
+
+{
+    "team_id": 2,
+    "mentor_id": 2,
+    "feedback_text": "Good progress on the project."
+}
+
+### Create Feedback - With Mentor Token
+
+POST http://localhost:5000/api/feedback
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJtZW50b3JfaWQiOjIsImVtYWlsIjoibmV3bWVudG9yQGV4YW1wbGUuY29tIiwicm9sZSI6Im1lbnRvciIsImlhdCI6MTc4Nzg0NDk2NSwiZXhwIjoxNzg3ODQ4NTY1fQ.gV76q63_cU1SRzLO6beUjYRp-tNTY9cOj6oprNvzr2Q
+
+Content-Type: application/json
+
+{
+    "team_id": 2,
+    "mentor_id": 2,
+    "feedback_text": "Good progress on the project."
+}
+
+### Create Feedback - With Mentor Token
+
+POST http://localhost:5000/api/feedback
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJtZW50b3JfaWQiOjIsImVtYWlsIjoibmV3bWVudG9yQGV4YW1wbGUuY29tIiwicm9sZSI6Im1lbnRvciIsImlhdCI6MTc4Nzg0NDk2NSwiZXhwIjoxNzg3ODQ4NTY1fQ.gV76q63_cU1SRzLO6beUjYRp-tNTY9cOj6oprNvzr2Q
+Content-Type: application/json
+
+{
+    "mentor_id": 2,
+    "team_id": 2,
+    "feedback_text": "Good progress on the project."
+}
+
+### Get Feedback - No Token
+
+GET http://localhost:5000/api/feedback
+
+### Get Feedback - With Token
+
+GET http://localhost:5000/api/feedback
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJtZW50b3JfaWQiOjIsImVtYWlsIjoibmV3bWVudG9yQGV4YW1wbGUuY29tIiwicm9sZSI6Im1lbnRvciIsImlhdCI6MTc4Nzg0NDk2NSwiZXhwIjoxNzg3ODQ4NTY1fQ.gV76q63_cU1SRzLO6beUjYRp-tNTY9cOj6oprNvzr2Q
+
+### Create Notification - No Token
+
+POST http://localhost:5000/api/notifications
+Content-Type: application/json
+
+{
+    "student_id": 2,
+    "mentor_id": 2,
+    "title": "Test Notification",
+    "message": "This is a test notification.",
+    "notification_type": "Feedback"
+}
+
+### Create Notification - With Token
+
+POST http://localhost:5000/api/notifications
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdHVkZW50X2lkIjoyLCJlbWFpbCI6Im5ld3N0dWRlbnRAZXhhbXBsZS5jb20iLCJyb2xlIjoic3R1ZGVudCIsImlhdCI6MTc4Nzg0NTczOCwiZXhwIjoxNzg3ODQ5MzM4fQ.mBqvUZRy_1HHjJy1zHkS3TIUNYBd1M5bfuIPr-NwZys
+Content-Type: application/json
+
+{
+    "student_id": 2,
+    "mentor_id": 2,
+    "title": "Test Notification",
+    "message": "This is a test notification.",
+    "notification_type": "Feedback"
+}
+
+### Get Notifications - No Token
+
+GET http://localhost:5000/api/notifications
+
+### Get Notifications - With Token
+
+GET http://localhost:5000/api/notifications
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdHVkZW50X2lkIjoyLCJlbWFpbCI6Im5ld3N0dWRlbnRAZXhhbXBsZS5jb20iLCJyb2xlIjoic3R1ZGVudCIsImlhdCI6MTc4Nzg0NTczOCwiZXhwIjoxNzg3ODQ5MzM4fQ.mBqvUZRy_1HHjJy1zHkS3TIUNYBd1M5bfuIPr-NwZys
+
+### Create Privacy Settings - No Token
+
+POST http://localhost:5000/api/privacy-settings
+Content-Type: application/json
+
+{
+    "idea_id": "6a8edbf51987e45269b537e1",
+    "visibility": "Public",
+    "collaboration_allowed": true,
+    "allow_feedback": true
+}
+
+### Create Privacy Settings - With Token
+
+POST http://localhost:5000/api/privacy-settings
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdHVkZW50X2lkIjoyLCJlbWFpbCI6Im5ld3N0dWRlbnRAZXhhbXBsZS5jb20iLCJyb2xlIjoic3R1ZGVudCIsImlhdCI6MTc4Nzg0NTczOCwiZXhwIjoxNzg3ODQ5MzM4fQ.mBqvUZRy_1HHjJy1zHkS3TIUNYBd1M5bfuIPr-NwZys
+Content-Type: application/json
+
+{
+    "idea_id": "6a8edbf51987e45269b537e1",
+    "visibility": "Public",
+    "collaboration_allowed": true,
+    "allow_feedback": true
+}
+
+### Get Privacy Settings - No Token
+
+GET http://localhost:5000/api/privacy-settings
+
+### Get Privacy Settings - With Token
+
+GET http://localhost:5000/api/privacy-settings
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdHVkZW50X2lkIjoyLCJlbWFpbCI6Im5ld3N0dWRlbnRAZXhhbXBsZS5jb20iLCJyb2xlIjoic3R1ZGVudCIsImlhdCI6MTc4Nzg0NTczOCwiZXhwIjoxNzg3ODQ5MzM4fQ.mBqvUZRy_1HHjJy1zHkS3TIUNYBd1M5bfuIPr-NwZys
+
+### Feedback - Student Token Test
+
+POST http://localhost:5000/api/feedback
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdHVkZW50X2lkIjoyLCJlbWFpbCI6Im5ld3N0dWRlbnRAZXhhbXBsZS5jb20iLCJyb2xlIjoic3R1ZGVudCIsImlhdCI6MTc4Nzg0NTczOCwiZXhwIjoxNzg3ODQ5MzM4fQ.mBqvUZRy_1HHjJy1zHkS3TIUNYBd1M5bfuIPr-NwZys
+Content-Type: application/json
+
+{
+    "mentor_id": 2,
+    "team_id": 2,
+    "feedback_text": "Testing role authorization."
+}
+
+### Feedback - Mentor Token Test
+
+POST http://localhost:5000/api/feedback
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJtZW50b3JfaWQiOjIsImVtYWlsIjoibmV3bWVudG9yQGV4YW1wbGUuY29tIiwicm9sZSI6Im1lbnRvciIsImlhdCI6MTc4Nzg0ODgyOCwiZXhwIjoxNzg3ODUyNDI4fQ.7q1V7cozBSUXlWd1z7zSB-Scv62w7bgxHoWIOjR54AM
+
+Content-Type: application/json
+
+{
+    "mentor_id": 2,
+    "team_id": 2,
+    "feedback_text": "Testing mentor authorization."
+}
+
+### Create Collaboration Request - Mentor Token Test
+
+POST http://localhost:5000/api/collaboration-requests
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJtZW50b3JfaWQiOjIsImVtYWlsIjoibmV3bWVudG9yQGV4YW1wbGUuY29tIiwicm9sZSI6Im1lbnRvciIsImlhdCI6MTc4Nzg0ODgyOCwiZXhwIjoxNzg3ODUyNDI4fQ.7q1V7cozBSUXlWd1z7zSB-Scv62w7bgxHoWIOjR54AM
+Content-Type: application/json
+
+{
+    "idea_id": "6a8edbf51987e45269b537e1",
+    "student_id": 1,
+    "request_message": "Testing role authorization."
+}
+
+### Create Collaboration Request - Student Token Test
+
+POST http://localhost:5000/api/collaboration-requests
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdHVkZW50X2lkIjoyLCJlbWFpbCI6Im5ld3N0dWRlbnRAZXhhbXBsZS5jb20iLCJyb2xlIjoic3R1ZGVudCIsImlhdCI6MTc4Nzg0OTgyOSwiZXhwIjoxNzg3ODUzNDI5fQ.7lIjPAa0l6BAam-hPXIAIr3T0QIqty4FJMipODUl_NQ
+
+Content-Type: application/json
+
+{
+    "idea_id": "6a8edbf51987e45269b537e1",
+    "student_id": 2,
+    "request_message": "Testing student authorization."
+}
+
+### Create Team - Mentor Token Test
+
+POST http://localhost:5000/api/teams
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJtZW50b3JfaWQiOjIsImVtYWlsIjoibmV3bWVudG9yQGV4YW1wbGUuY29tIiwicm9sZSI6Im1lbnRvciIsImlhdCI6MTc4Nzg0ODgyOCwiZXhwIjoxNzg3ODUyNDI4fQ.7q1V7cozBSUXlWd1z7zSB-Scv62w7bgxHoWIOjR54AM
+Content-Type: application/json
+
+{
+    "idea_id": "6a8edbf51987e45269b537e1",
+    "team_name": "Mentor Test Team",
+    "team_description": "Testing team role authorization."
+}
+
+### Create Team - Student Token Test
+
+POST http://localhost:5000/api/teams
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdHVkZW50X2lkIjoyLCJlbWFpbCI6Im5ld3N0dWRlbnRAZXhhbXBsZS5jb20iLCJyb2xlIjoic3R1ZGVudCIsImlhdCI6MTc4Nzg0OTgyOSwiZXhwIjoxNzg3ODUzNDI5fQ.7lIjPAa0l6BAam-hPXIAIr3T0QIqty4FJMipODUl_NQ
+Content-Type: application/json
+
+{
+    "idea_id": "6a8edbf51987e45269b537e1",
+    "team_name": "Student Test Team",
+    "team_description": "Testing student team authorization."
+}
+
+### Add Team Member - Mentor Token Test
+
+POST http://localhost:5000/api/team-members
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJtZW50b3JfaWQiOjIsImVtYWlsIjoibmV3bWVudG9yQGV4YW1wbGUuY29tIiwicm9sZSI6Im1lbnRvciIsImlhdCI6MTc4Nzg0ODgyOCwiZXhwIjoxNzg3ODUyNDI4fQ.7q1V7cozBSUXlWd1z7zSB-Scv62w7bgxHoWIOjR54AM
+Content-Type: application/json
+
+{
+    "team_id": 2,
+    "student_id": 1,
+    "role": "Developer"
+}
+
+### Add Team Member - Student Token Test
+
+POST http://localhost:5000/api/team-members
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdHVkZW50X2lkIjoyLCJlbWFpbCI6Im5ld3N0dWRlbnRAZXhhbXBsZS5jb20iLCJyb2xlIjoic3R1ZGVudCIsImlhdCI6MTc4Nzg0OTgyOSwiZXhwIjoxNzg3ODUzNDI5fQ.7lIjPAa0l6BAam-hPXIAIr3T0QIqty4FJMipODUl_NQ
+Content-Type: application/json
+
+{
+    "team_id": 2,
+    "student_id": 1,
+    "role": "Developer"
+}
+
+### Create Privacy Settings - Mentor Token Test
+
+POST http://localhost:5000/api/privacy-settings
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJtZW50b3JfaWQiOjIsImVtYWlsIjoibmV3bWVudG9yQGV4YW1wbGUuY29tIiwicm9sZSI6Im1lbnRvciIsImlhdCI6MTc4Nzg0ODgyOCwiZXhwIjoxNzg3ODUyNDI4fQ.7q1V7cozBSUXlWd1z7zSB-Scv62w7bgxHoWIOjR54AM
+Content-Type: application/json
+
+{
+    "idea_id": "6a8edbf51987e45269b537e1",
+    "visibility": "Public",
+    "collaboration_allowed": true,
+    "allow_feedback": true
+}
+
+### Create Privacy Settings - Student Token Test
+
+POST http://localhost:5000/api/privacy-settings
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdHVkZW50X2lkIjoyLCJlbWFpbCI6Im5ld3N0dWRlbnRAZXhhbXBsZS5jb20iLCJyb2xlIjoic3R1ZGVudCIsImlhdCI6MTc4Nzg0OTgyOSwiZXhwIjoxNzg3ODUzNDI5fQ.7lIjPAa0l6BAam-hPXIAIr3T0QIqty4FJMipODUl_NQ
+Content-Type: application/json
+
+{
+    "idea_id": "6a8edbf51987e45269b537e1",
+    "visibility": "Public",
+    "collaboration_allowed": true,
+    "allow_feedback": true
+}
+
+### Create Idea - Mentor Token Test
+
+POST http://localhost:5000/api/ideas
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJtZW50b3JfaWQiOjIsImVtYWlsIjoibmV3bWVudG9yQGV4YW1wbGUuY29tIiwicm9sZSI6Im1lbnRvciIsImlhdCI6MTc4Nzg0ODgyOCwiZXhwIjoxNzg3ODUyNDI4fQ.7q1V7cozBSUXlWd1z7zSB-Scv62w7bgxHoWIOjR54AM
+Content-Type: application/json
+
+{
+    "title": "Mentor Test Idea",
+    "description": "Testing idea authorization.",
+    "category": "Technology",
+    "requiredSkills": ["Java"],
+    "technologyStack": ["Node.js"],
+    "problemStatement": "Testing",
+    "expectedOutcome": "Testing"
+}
+
+### Create Idea - Mentor Token Test
+
+POST http://localhost:5000/api/ideas
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJtZW50b3JfaWQiOjIsImVtYWlsIjoibmV3bWVudG9yQGV4YW1wbGUuY29tIiwicm9sZSI6Im1lbnRvciIsImlhdCI6MTc4Nzg0ODgyOCwiZXhwIjoxNzg3ODUyNDI4fQ.7q1V7cozBSUXlWd1z7zSB-Scv62w7bgxHoWIOjR54AM
+Content-Type: application/json
+
+{
+    "title": "Mentor Test Idea",
+    "description": "Testing idea authorization.",
+    "category": "Technology",
+    "requiredSkills": ["Java"],
+    "technologyStack": ["Node.js"],
+    "problemStatement": "Testing",
+    "expectedOutcome": "Testing"
+}
+
+### Create Idea - Student Token Test
+
+POST http://localhost:5000/api/ideas
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdHVkZW50X2lkIjoyLCJlbWFpbCI6Im5ld3N0dWRlbnRAZXhhbXBsZS5jb20iLCJyb2xlIjoic3R1ZGVudCIsImlhdCI6MTc4Nzg0OTgyOSwiZXhwIjoxNzg3ODUzNDI5fQ.7lIjPAa0l6BAam-hPXIAIr3T0QIqty4FJMipODUl_NQ
+Content-Type: application/json
+
+{
+    "title": "Student Test Idea",
+    "description": "Testing student idea creation.",
+    "category": "Technology",
+    "requiredSkills": ["Java"],
+    "technologyStack": ["Node.js"],
+    "problemStatement": "Testing student ownership.",
+    "expectedOutcome": "Verify student_id is stored."
+}
+
+### Get Collaboration Requests - Student
+
+GET http://localhost:5000/api/collaboration-requests
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdHVkZW50X2lkIjoyLCJlbWFpbCI6Im5ld3N0dWRlbnRAZXhhbXBsZS5jb20iLCJyb2xlIjoic3R1ZGVudCIsImlhdCI6MTc4Nzg0OTgyOSwiZXhwIjoxNzg3ODUzNDI5fQ.7lIjPAa0l6BAam-hPXIAIr3T0QIqty4FJMipODUl_NQ
+
+### Create Collaboration Request - Student 2
+
+POST http://localhost:5000/api/collaboration-requests
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdHVkZW50X2lkIjoyLCJlbWFpbCI6Im5ld3N0dWRlbnRAZXhhbXBsZS5jb20iLCJyb2xlIjoic3R1ZGVudCIsImlhdCI6MTc4Nzg0OTgyOSwiZXhwIjoxNzg3ODUzNDI5fQ.7lIjPAa0l6BAam-hPXIAIr3T0QIqty4FJMipODUl_NQ
+Content-Type: application/json
+
+{
+    "idea_id": "6a9071587a589410c55d9de8",
+    "student_id": 2,
+    "request_message": "Testing collaboration request filtering."
+}
+
+### Get Collaboration Requests - Student 2
+
+GET http://localhost:5000/api/collaboration-requests
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdHVkZW50X2lkIjoyLCJlbWFpbCI6Im5ld3N0dWRlbnRAZXhhbXBsZS5jb20iLCJyb2xlIjoic3R1ZGVudCIsImlhdCI6MTc4Nzg0OTgyOSwiZXhwIjoxNzg3ODUzNDI5fQ.7lIjPAa0l6BAam-hPXIAIr3T0QIqty4FJMipODUl_NQ
