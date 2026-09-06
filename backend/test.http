@@ -420,7 +420,7 @@ Content-Type: application/json
 ### Create Feedback - With Mentor Token
 
 POST http://localhost:5000/api/feedback
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJtZW50b3JfaWQiOjIsImVtYWlsIjoibmV3bWVudG9yQGV4YW1wbGUuY29tIiwicm9sZSI6Im1lbnRvciIsImlhdCI6MTc4Nzg0NDk2NSwiZXhwIjoxNzg3ODQ4NTY1fQ.gV76q63_cU1SRzLO6beUjYRp-tNTY9cOj6oprNvzr2Q
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJtZW50b3JfaWQiOjIsImVtYWlsIjoibmV3bWVudG9yQGV4YW1wbGUuY29tIiwicm9sZSI6Im1lbnRvciIsImlhdCI6MTc4ODYyMTc1NCwiZXhwIjoxNzg4NjI1MzU0fQ.B9VbUTPbrx8Q9SoysU6OrsSaxN-XY132vBbiW5uB_PY
 
 Content-Type: application/json
 
@@ -433,7 +433,7 @@ Content-Type: application/json
 ### Create Feedback - With Mentor Token
 
 POST http://localhost:5000/api/feedback
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJtZW50b3JfaWQiOjIsImVtYWlsIjoibmV3bWVudG9yQGV4YW1wbGUuY29tIiwicm9sZSI6Im1lbnRvciIsImlhdCI6MTc4Nzg0NDk2NSwiZXhwIjoxNzg3ODQ4NTY1fQ.gV76q63_cU1SRzLO6beUjYRp-tNTY9cOj6oprNvzr2Q
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJtZW50b3JfaWQiOjIsImVtYWlsIjoibmV3bWVudG9yQGV4YW1wbGUuY29tIiwicm9sZSI6Im1lbnRvciIsImlhdCI6MTc4ODYyMTc1NCwiZXhwIjoxNzg4NjI1MzU0fQ.B9VbUTPbrx8Q9SoysU6OrsSaxN-XY132vBbiW5uB_PY
 Content-Type: application/json
 
 {
@@ -714,3 +714,810 @@ Content-Type: application/json
 
 GET http://localhost:5000/api/collaboration-requests
 Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdHVkZW50X2lkIjoyLCJlbWFpbCI6Im5ld3N0dWRlbnRAZXhhbXBsZS5jb20iLCJyb2xlIjoic3R1ZGVudCIsImlhdCI6MTc4Nzg0OTgyOSwiZXhwIjoxNzg3ODUzNDI5fQ.7lIjPAa0l6BAam-hPXIAIr3T0QIqty4FJMipODUl_NQ
+
+### Mentor - View Guidance Requests
+GET http://localhost:5000/api/mentor/guidance-requests
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJtZW50b3JfaWQiOjIsImVtYWlsIjoibmV3bWVudG9yQGV4YW1wbGUuY29tIiwicm9sZSI6Im1lbnRvciIsImlhdCI6MTc4ODYyMTY3OCwiZXhwIjoxNzg4NjI1Mjc4fQ.ZcgrcEfiiz8f9TdWWBk0SBnuqZSLFE15xruAMMV_w6s
+
+### Student - Send Guidance Request
+POST http://localhost:5000/api/collaboration-requests
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdHVkZW50X2lkIjoyLCJlbWFpbCI6Im5ld3N0dWRlbnRAZXhhbXBsZS5jb20iLCJyb2xlIjoic3R1ZGVudCIsImlhdCI6MTc4ODYyMTc4NiwiZXhwIjoxNzg4NjI1Mzg2fQ.cUirvWRTv1-WVsiEEo-7_Nn9rt3v77fhvJ45matWlNU
+Content-Type: application/json
+
+{
+    "idea_id": "6a9071587a589410c55d9de8",
+    "mentor_id": 2,
+    "request_message": "I would like guidance for this project."
+
+}
+
+### Mentor - View Guidance Requests
+GET http://localhost:5000/api/mentor/guidance-requests
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJtZW50b3JfaWQiOjIsImVtYWlsIjoibmV3bWVudG9yQGV4YW1wbGUuY29tIiwicm9sZSI6Im1lbnRvciIsImlhdCI6MTc4ODYyMTY3OCwiZXhwIjoxNzg4NjI1Mjc4fQ.ZcgrcEfiiz8f9TdWWBk0SBnuqZSLFE15xruAMMV_w6s
+
+### Mentor - Accept Guidance Request
+POST http://localhost:5000/api/mentor/guidance-requests/5/accept
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJtZW50b3JfaWQiOjIsImVtYWlsIjoibmV3bWVudG9yQGV4YW1wbGUuY29tIiwicm9sZSI6Im1lbnRvciIsImlhdCI6MTc4ODYyMTY3OCwiZXhwIjoxNzg4NjI1Mjc4fQ.ZcgrcEfiiz8f9TdWWBk0SBnuqZSLFE15xruAMMV_w6s
+
+### Mentor - Check Guidance Requests
+GET http://localhost:5000/api/mentor/guidance-requests
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJtZW50b3JfaWQiOjIsImVtYWlsIjoibmV3bWVudG9yQGV4YW1wbGUuY29tIiwicm9sZSI6Im1lbnRvciIsImlhdCI6MTc4ODYyMTY3OCwiZXhwIjoxNzg4NjI1Mjc4fQ.ZcgrcEfiiz8f9TdWWBk0SBnuqZSLFE15xruAMMV_w6s
+
+### Student - Send Another Guidance Request
+POST http://localhost:5000/api/collaboration-requests
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdHVkZW50X2lkIjoyLCJlbWFpbCI6Im5ld3N0dWRlbnRAZXhhbXBsZS5jb20iLCJyb2xlIjoic3R1ZGVudCIsImlhdCI6MTc4ODYyMTc4NiwiZXhwIjoxNzg4NjI1Mzg2fQ.cUirvWRTv1-WVsiEEo-7_Nn9rt3v77fhvJ45matWlNU
+Content-Type: application/json
+
+{
+    "idea_id": "6a9071587a589410c55d9de8",
+    "mentor_id": 2,
+    "request_message": "Testing the guidance rejection flow."
+}
+
+### Mentor - Reject Guidance Request
+POST http://localhost:5000/api/mentor/guidance-requests/6/reject
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJtZW50b3JfaWQiOjIsImVtYWlsIjoibmV3bWVudG9yQGV4YW1wbGUuY29tIiwicm9sZSI6Im1lbnRvciIsImlhdCI6MTc4ODYyMTY3OCwiZXhwIjoxNzg4NjI1Mjc4fQ.ZcgrcEfiiz8f9TdWWBk0SBnuqZSLFE15xruAMMV_w6s
+
+### Student - Create Request for Notification Test
+POST http://localhost:5000/api/collaboration-requests
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdHVkZW50X2lkIjoyLCJlbWFpbCI6Im5ld3N0dWRlbnRAZXhhbXBsZS5jb20iLCJyb2xlIjoic3R1ZGVudCIsImlhdCI6MTc4ODYyMTc4NiwiZXhwIjoxNzg4NjI1Mzg2fQ.cUirvWRTv1-WVsiEEo-7_Nn9rt3v77fhvJ45matWlNU
+Content-Type: application/json
+
+{
+    "idea_id": "6a9071587a589410c55d9de8",
+    "mentor_id": 2,
+    "request_message": "Testing notification after mentor acceptance."
+}
+
+### Mentor - Accept Request 7
+POST http://localhost:5000/api/mentor/guidance-requests/7/accept
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJtZW50b3JfaWQiOjIsImVtYWlsIjoibmV3bWVudG9yQGV4YW1wbGUuY29tIiwicm9sZSI6Im1lbnRvciIsImlhdCI6MTc4ODYyMTY3OCwiZXhwIjoxNzg4NjI1Mjc4fQ.ZcgrcEfiiz8f9TdWWBk0SBnuqZSLFE15xruAMMV_w6s
+
+### Student - Check Notifications
+GET http://localhost:5000/api/notifications
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdHVkZW50X2lkIjoyLCJlbWFpbCI6Im5ld3N0dWRlbnRAZXhhbXBsZS5jb20iLCJyb2xlIjoic3R1ZGVudCIsImlhdCI6MTc4ODYyMTc4NiwiZXhwIjoxNzg4NjI1Mzg2fQ.cUirvWRTv1-WVsiEEo-7_Nn9rt3v77fhvJ45matWlNU
+
+### Student - Check Notifications
+GET http://localhost:5000/api/notifications
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdHVkZW50X2lkIjoyLCJlbWFpbCI6Im5ld3N0dWRlbnRAZXhhbXBsZS5jb20iLCJyb2xlIjoic3R1ZGVudCIsImlhdCI6MTc4ODYyMTc4NiwiZXhwIjoxNzg4NjI1Mzg2fQ.cUirvWRTv1-WVsiEEo-7_Nn9rt3v77fhvJ45matWlNU
+
+### Get Feedback
+GET http://localhost:5000/api/feedback
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJtZW50b3JfaWQiOjIsImVtYWlsIjoibmV3bWVudG9yQGV4YW1wbGUuY29tIiwicm9sZSI6Im1lbnRvciIsImlhdCI6MTc4ODYyMTc1NCwiZXhwIjoxNzg4NjI1MzU0fQ.B9VbUTPbrx8Q9SoysU6OrsSaxN-XY132vBbiW5uB_PY
+
+### Get Feedback
+GET http://localhost:5000/api/feedback
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJtZW50b3JfaWQiOjIsImVtYWlsIjoibmV3bWVudG9yQGV4YW1wbGUuY29tIiwicm9sZSI6Im1lbnRvciIsImlhdCI6MTc4ODYyMTc1NCwiZXhwIjoxNzg4NjI1MzU0fQ.B9VbUTPbrx8Q9SoysU6OrsSaxN-XY132vBbiW5uB_PY
+
+### Student - View Team Feedback
+GET http://localhost:5000/api/student/feedback
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdHVkZW50X2lkIjoyLCJlbWFpbCI6Im5ld3N0dWRlbnRAZXhhbXBsZS5jb20iLCJyb2xlIjoic3R1ZGVudCIsImlhdCI6MTc4ODYyMTc4NiwiZXhwIjoxNzg4NjI1Mzg2fQ.cUirvWRTv1-WVsiEEo-7_Nn9rt3v77fhvJ45matWlNU
+
+### Mentor - Create Feedback
+POST http://localhost:5000/api/feedback
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJtZW50b3JfaWQiOjIsImVtYWlsIjoibmV3bWVudG9yQGV4YW1wbGUuY29tIiwicm9sZSI6Im1lbnRvciIsImlhdCI6MTc4ODYyMTc1NCwiZXhwIjoxNzg4NjI1MzU0fQ.B9VbUTPbrx8Q9SoysU6OrsSaxN-XY132vBbiW5uB_PY
+Content-Type: application/json
+
+{
+    "team_id": 2,
+    "comments": "The team is making good progress.",
+    "suggestions": "Improve the database integration and testing.",
+    "rating": 4
+}
+
+### Verify New Feedback
+GET http://localhost:5000/api/student/feedback
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdHVkZW50X2lkIjoyLCJlbWFpbCI6Im5ld3N0dWRlbnRAZXhhbXBsZS5jb20iLCJyb2xlIjoic3R1ZGVudCIsImlhdCI6MTc4ODYyMTc4NiwiZXhwIjoxNzg4NjI1Mzg2fQ.cUirvWRTv1-WVsiEEo-7_Nn9rt3v77fhvJ45matWlNU
+
+### Mentor - Create Feedback With Notification
+POST http://localhost:5000/api/feedback
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJtZW50b3JfaWQiOjIsImVtYWlsIjoibmV3bWVudG9yQGV4YW1wbGUuY29tIiwicm9sZSI6Im1lbnRvciIsImlhdCI6MTc4ODYyMTc1NCwiZXhwIjoxNzg4NjI1MzU0fQ.B9VbUTPbrx8Q9SoysU6OrsSaxN-XY132vBbiW5uB_PY
+Content-Type: application/json
+
+{
+    "team_id": 2,
+    "comments": "Your project implementation is good.",
+    "suggestions": "Improve the API testing and documentation.",
+    "rating": 5
+}
+
+### Student - Check Feedback Notification
+GET http://localhost:5000/api/notifications
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdHVkZW50X2lkIjoyLCJlbWFpbCI6Im5ld3N0dWRlbnRAZXhhbXBsZS5jb20iLCJyb2xlIjoic3R1ZGVudCIsImlhdCI6MTc4ODYyMTc4NiwiZXhwIjoxNzg4NjI1Mzg2fQ.cUirvWRTv1-WVsiEEo-7_Nn9rt3v77fhvJ45matWlNU
+
+### Student - Create Team
+POST http://localhost:5000/api/teams
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdHVkZW50X2lkIjoyLCJlbWFpbCI6Im5ld3N0dWRlbnRAZXhhbXBsZS5jb20iLCJyb2xlIjoic3R1ZGVudCIsImlhdCI6MTc4ODYyMTc4NiwiZXhwIjoxNzg4NjI1Mzg2fQ.cUirvWRTv1-WVsiEEo-7_Nn9rt3v77fhvJ45matWlNU
+Content-Type: application/json
+
+{
+    "idea_id": "6a9071587a589410c55d9de8",
+    "team_name": "Innovation Team",
+    "team_description": "Team working on the submitted innovation idea."
+}
+
+### Student - Add Team Member
+POST http://localhost:5000/api/team-members
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdHVkZW50X2lkIjoyLCJlbWFpbCI6Im5ld3N0dWRlbnRAZXhhbXBsZS5jb20iLCJyb2xlIjoic3R1ZGVudCIsImlhdCI6MTc4ODYyMTc4NiwiZXhwIjoxNzg4NjI1Mzg2fQ.cUirvWRTv1-WVsiEEo-7_Nn9rt3v77fhvJ45matWlNU
+
+Content-Type: application/json
+
+{
+    "team_id": 4,
+    "student_id": 2
+}
+
+### Student - Submit Progress
+POST http://localhost:5000/api/progress
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdHVkZW50X2lkIjoyLCJlbWFpbCI6Im5ld3N0dWRlbnRAZXhhbXBsZS5jb20iLCJyb2xlIjoic3R1ZGVudCIsImlhdCI6MTc4ODYyMTc4NiwiZXhwIjoxNzg4NjI1Mzg2fQ.cUirvWRTv1-WVsiEEo-7_Nn9rt3v77fhvJ45matWlNU
+Content-Type: application/json
+
+{
+    "team_id": 4,
+    "progress_description": "Completed the initial backend implementation and API testing.",
+    "progress_percentage": 50
+}
+
+### Student - Set Privacy
+POST http://localhost:5000/api/privacy-settings
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdHVkZW50X2lkIjoyLCJlbWFpbCI6Im5ld3N0dWRlbnRAZXhhbXBsZS5jb20iLCJyb2xlIjoic3R1ZGVudCIsImlhdCI6MTc4ODYyMTc4NiwiZXhwIjoxNzg4NjI1Mzg2fQ.cUirvWRTv1-WVsiEEo-7_Nn9rt3v77fhvJ45matWlNU
+Content-Type: application/json
+
+{
+    "idea_id": "6a9071587a589410c55d9de8",
+    "visibility": "public"
+}
+
+### Security Test - Unauthorized Team Creation
+POST http://localhost:5000/api/teams
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdHVkZW50X2lkIjoyLCJlbWFpbCI6Im5ld3N0dWRlbnRAZXhhbXBsZS5jb20iLCJyb2xlIjoic3R1ZGVudCIsImlhdCI6MTc4ODYyNTAyOSwiZXhwIjoxNzg4NjI4NjI5fQ.HqZ8RIYKpZxZI9WOssJqfxGP1qfbN6jQ4-X872cxyBY
+Content-Type: application/json
+
+{
+    "idea_id": "6a9071587a589410c55d9de8",
+    "team_name": "Unauthorized Team",
+    "team_description": "Security test"
+}
+
+### different student
+POST http://localhost:5000/api/register
+Content-Type: application/json
+
+{
+    "name": "Student Two",
+    "email": "student2@example.com",
+    "password": "123456",
+    "role": "student"
+}
+
+### Register Second Student
+POST http://localhost:5000/api/students
+Content-Type: application/json
+
+{
+    "first_name": "Test",
+    "last_name": "Student",
+    "email": "teststudent2@gmail.com",
+    "password": "Test@12345",
+    "phone": "9876543211",
+    "department": "Computer Science",
+    "year": 3,
+    "skills": ["JavaScript", "MongoDB"],
+    "bio": "Student for authorization testing",
+    "profile_photo": ""
+}
+
+### Login Second Student
+POST http://localhost:5000/api/login
+Content-Type: application/json
+
+{
+    "email": "teststudent2@gmail.com",
+    "password": "Test@12345"
+}
+
+### Security Test - Unauthorized Team Creation
+POST http://localhost:5000/api/teams
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdHVkZW50X2lkIjozLCJlbWFpbCI6InRlc3RzdHVkZW50MkBnbWFpbC5jb20iLCJyb2xlIjoic3R1ZGVudCIsImlhdCI6MTc4ODYyNTUzNiwiZXhwIjoxNzg4NjI5MTM2fQ.AOkW5I1BC2p0UWxHqYC4R-V1pia8syNQ5vUSGC9uNZk  
+Content-Type: application/json
+
+{
+    "idea_id": "6a9071587a589410c55d9de8",
+    "team_name": "Unauthorized Team",
+    "team_description": "Security test"
+}
+
+### Security Test - Unauthorized Team Member Addition
+POST http://localhost:5000/api/team-members
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdHVkZW50X2lkIjozLCJlbWFpbCI6InRlc3RzdHVkZW50MkBnbWFpbC5jb20iLCJyb2xlIjoic3R1ZGVudCIsImlhdCI6MTc4ODYyNTUzNiwiZXhwIjoxNzg4NjI5MTM2fQ.AOkW5I1BC2p0UWxHqYC4R-V1pia8syNQ5vUSGC9uNZk  
+
+Content-Type: application/json
+
+{
+    "team_id": 4,
+    "student_id": 3
+}
+
+### Security Test - Unauthorized Team Member Addition
+POST http://localhost:5000/api/team-members
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdHVkZW50X2lkIjozLCJlbWFpbCI6InRlc3RzdHVkZW50MkBnbWFpbC5jb20iLCJyb2xlIjoic3R1ZGVudCIsImlhdCI6MTc4ODYyNTUzNiwiZXhwIjoxNzg4NjI5MTM2fQ.AOkW5I1BC2p0UWxHqYC4R-V1pia8syNQ5vUSGC9uNZk  
+Content-Type: application/json
+
+{
+    "team_id": 4,
+    "student_id": 3
+}
+
+### Security Test - Non-member Progress
+POST http://localhost:5000/api/progress
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdHVkZW50X2lkIjozLCJlbWFpbCI6InRlc3RzdHVkZW50MkBnbWFpbC5jb20iLCJyb2xlIjoic3R1ZGVudCIsImlhdCI6MTc4ODYyNTUzNiwiZXhwIjoxNzg4NjI5MTM2fQ.AOkW5I1BC2p0UWxHqYC4R-V1pia8syNQ5vUSGC9uNZk  
+Content-Type: application/json
+
+{
+    "team_id": 4,
+    "progress_description": "Unauthorized progress submission",
+    "progress_percentage": 50
+}
+
+### Security Test - Unauthorized Privacy Update
+POST http://localhost:5000/api/privacy-settings
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdHVkZW50X2lkIjozLCJlbWFpbCI6InRlc3RzdHVkZW50MkBnbWFpbC5jb20iLCJyb2xlIjoic3R1ZGVudCIsImlhdCI6MTc4ODYyNTUzNiwiZXhwIjoxNzg4NjI5MTM2fQ.AOkW5I1BC2p0UWxHqYC4R-V1pia8syNQ5vUSGC9uNZk  
+Content-Type: application/json
+
+{
+    "idea_id": "YOUR_STUDENT_1_IDEA_OBJECT_ID",
+    "visibility": "Private"
+}
+
+### Security Test - Unauthorized Privacy Update
+POST http://localhost:5000/api/privacy-settings
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdHVkZW50X2lkIjozLCJlbWFpbCI6InRlc3RzdHVkZW50MkBnbWFpbC5jb20iLCJyb2xlIjoic3R1ZGVudCIsImlhdCI6MTc4ODYyNTUzNiwiZXhwIjoxNzg4NjI5MTM2fQ.AOkW5I1BC2p0UWxHqYC4R-V1pia8syNQ5vUSGC9uNZk  
+Content-Type: application/json
+
+{
+    "idea_id": "ACTUAL_MONGODB_OBJECT_ID",
+    "visibility": "Private"
+}
+
+### Get Ideas
+GET http://localhost:5000/api/ideas
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdHVkZW50X2lkIjoyLCJlbWFpbCI6Im5ld3N0dWRlbnRAZXhhbXBsZS5jb20iLCJyb2xlIjoic3R1ZGVudCIsImlhdCI6MTc4ODYyMTc4NiwiZXhwIjoxNzg4NjI1Mzg2fQ.cUirvWRTv1-WVsiEEo-7_Nn9rt3v77fhvJ45matWlNU
+
+### Security Test - Unauthorized Privacy Update
+POST http://localhost:5000/api/privacy-settings
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdHVkZW50X2lkIjozLCJlbWFpbCI6InRlc3RzdHVkZW50MkBnbWFpbC5jb20iLCJyb2xlIjoic3R1ZGVudCIsImlhdCI6MTc4ODYyNTUzNiwiZXhwIjoxNzg4NjI5MTM2fQ.AOkW5I1BC2p0UWxHqYC4R-V1pia8syNQ5vUSGC9uNZk  
+Content-Type: application/json
+
+{
+    "idea_id": "6a8edbf51987e45269b537e1",
+    "visibility": "Private"
+}
+
+### Security Test - Student Cannot Provide Feedback
+POST http://localhost:5000/api/feedback
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdHVkZW50X2lkIjozLCJlbWFpbCI6InRlc3RzdHVkZW50MkBnbWFpbC5jb20iLCJyb2xlIjoic3R1ZGVudCIsImlhdCI6MTc4ODYyNTUzNiwiZXhwIjoxNzg4NjI5MTM2fQ.AOkW5I1BC2p0UWxHqYC4R-V1pia8syNQ5vUSGC9uNZk
+Content-Type: application/json
+
+{
+    "team_id": 4,
+    "comments": "Unauthorized feedback",
+    "suggestions": "Test suggestion",
+    "rating": 5
+}
+
+### Security Test - Student Cannot View Mentor Feedback Endpoint
+GET http://localhost:5000/api/feedback
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdHVkZW50X2lkIjozLCJlbWFpbCI6InRlc3RzdHVkZW50MkBnbWFpbC5jb20iLCJyb2xlIjoic3R1ZGVudCIsImlhdCI6MTc4ODYyNTUzNiwiZXhwIjoxNzg4NjI5MTM2fQ.AOkW5I1BC2p0UWxHqYC4R-V1pia8syNQ5vUSGC9uNZk
+
+### Security Test - Student Cannot View Mentor Guidance Requests
+GET http://localhost:5000/api/mentor/guidance-requests
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdHVkZW50X2lkIjozLCJlbWFpbCI6InRlc3RzdHVkZW50MkBnbWFpbC5jb20iLCJyb2xlIjoic3R1ZGVudCIsImlhdCI6MTc4ODYyNTUzNiwiZXhwIjoxNzg4NjI5MTM2fQ.AOkW5I1BC2p0UWxHqYC4R-V1pia8syNQ5vUSGC9uNZk
+
+### Security Test - Student Notifications
+GET http://localhost:5000/api/notifications
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdHVkZW50X2lkIjoyLCJlbWFpbCI6Im5ld3N0dWRlbnRAZXhhbXBsZS5jb20iLCJyb2xlIjoic3R1ZGVudCIsImlhdCI6MTc4ODYyNTAyOSwiZXhwIjoxNzg4NjI4NjI5fQ.HqZ8RIYKpZxZI9WOssJqfxGP1qfbN6jQ4-X872cxyBY
+
+### Security Test - Mentor Cannot Send Guidance Request
+POST http://localhost:5000/api/collaboration-requests
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJtZW50b3JfaWQiOjIsImVtYWlsIjoibmV3bWVudG9yQGV4YW1wbGUuY29tIiwicm9sZSI6Im1lbnRvciIsImlhdCI6MTc4ODYyNjUwMSwiZXhwIjoxNzg4NjMwMTAxfQ.bak9reWY626OdMgerO5qOQjiTGOB7nznDm9xyzsmmCw
+
+
+{
+    "idea_id": "6a8edbf51987e45269b537e1",
+    "mentor_id": 2,
+    "request_message": "Unauthorized guidance request test"
+}
+
+### Security Test - Mentor Cannot Send Guidance Request
+POST http://localhost:5000/api/collaboration-requests
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJtZW50b3JfaWQiOjIsImVtYWlsIjoibmV3bWVudG9yQGV4YW1wbGUuY29tIiwicm9sZSI6Im1lbnRvciIsImlhdCI6MTc4ODYyNjUwMSwiZXhwIjoxNzg4NjMwMTAxfQ.bak9reWY626OdMgerO5qOQjiTGOB7nznDm9xyzsmmCw
+Content-Type: application/json
+
+{
+    "idea_id": "6a8edbf51987e45269b537e1",
+    "mentor_id": 2,
+    "request_message": "Unauthorized guidance request test"
+}
+
+### Register Mentor 2
+POST http://localhost:5000/api/mentors
+Content-Type: application/json
+
+{
+    "first_name": "Test",
+    "last_name": "Mentor",
+    "email": "testmentor2@gmail.com",
+    "password": "Test@12345",
+    "phone": "9876543212",
+    "expertise": ["Artificial Intelligence", "Web Development"],
+    "experience_years": 5,
+    "bio": "Second mentor for authorization testing"
+}
+
+### Mentor 2 Login
+POST http://localhost:5000/api/mentor-login
+Content-Type: application/json
+
+{
+    "email": "testmentor2@gmail.com",
+    "password": "Test@12345"
+}
+
+### Mentor 2 Login
+POST http://localhost:5000/api/mentor-login
+Content-Type: application/json
+
+{
+    "email": "testmentor2@gmail.com",
+    "password": "Test@12345"
+}
+
+### Security Test - Mentor Cannot Accept Another Mentor's Request
+PUT http://localhost:5000/api/collaboration-requests/5/accept
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJtZW50b3JfaWQiOjQsImVtYWlsIjoidGVzdG1lbnRvcjJAZ21haWwuY29tIiwicm9sZSI6Im1lbnRvciIsImlhdCI6MTc4ODYyNjkwNCwiZXhwIjoxNzg4NjMwNTA0fQ.fQ8J_Nz5WqfutaCSxwxY1QfjGcu5MvY9RW826zkKDd0
+Content-Type: application/json
+
+### Security Test - Mentor Cannot Accept Another Mentor's Request
+POST http://localhost:5000/api/mentor/guidance-requests/5/accept
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJtZW50b3JfaWQiOjQsImVtYWlsIjoidGVzdG1lbnRvcjJAZ21haWwuY29tIiwicm9sZSI6Im1lbnRvciIsImlhdCI6MTc4ODYyNjkwNCwiZXhwIjoxNzg4NjMwNTA0fQ.fQ8J_Nz5WqfutaCSxwxY1QfjGcu5MvY9RW826zkKDd0
+Content-Type: application/json
+
+### Get Guidance Requests
+GET http://localhost:5000/api/mentor/guidance-requests
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJtZW50b3JfaWQiOjIsImVtYWlsIjoibmV3bWVudG9yQGV4YW1wbGUuY29tIiwicm9sZSI6Im1lbnRvciIsImlhdCI6MTc4ODYyNjUwMSwiZXhwIjoxNzg4NjMwMTAxfQ.bak9reWY626OdMgerO5qOQjiTGOB7nznDm9xyzsmmCw
+
+### Security Test - Mentor Cannot Accept Another Mentor's Request
+POST http://localhost:5000/api/mentor/guidance-requests/8/accept
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJtZW50b3JfaWQiOjQsImVtYWlsIjoidGVzdG1lbnRvcjJAZ21haWwuY29tIiwicm9sZSI6Im1lbnRvciIsImlhdCI6MTc4ODYyNjkwNCwiZXhwIjoxNzg4NjMwNTA0fQ.fQ8J_Nz5WqfutaCSxwxY1QfjGcu5MvY9RW826zkKDd0
+
+### Check Mentor Guidance Requests
+GET http://localhost:5000/api/mentor/guidance-requests
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJtZW50b3JfaWQiOjIsImVtYWlsIjoibmV3bWVudG9yQGV4YW1wbGUuY29tIiwicm9sZSI6Im1lbnRvciIsImlhdCI6MTc4ODYyNjUwMSwiZXhwIjoxNzg4NjMwMTAxfQ.bak9reWY626OdMgerO5qOQjiTGOB7nznDm9xyzsmmCw
+
+### Create Pending Request for Mentor 1
+POST http://localhost:5000/api/collaboration-requests
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdHVkZW50X2lkIjoyLCJlbWFpbCI6Im5ld3N0dWRlbnRAZXhhbXBsZS5jb20iLCJyb2xlIjoic3R1ZGVudCIsImlhdCI6MTc4ODYyNTAyOSwiZXhwIjoxNzg4NjI4NjI5fQ.HqZ8RIYKpZxZI9WOssJqfxGP1qfbN6jQ4-X872cxyBY
+Content-Type: application/json
+
+{
+    "idea_id": "6a9071587a589410c55d9de8",
+    "mentor_id": 2,
+    "request_message": "Security testing - Mentor ownership"
+}
+
+### Security Test - Mentor 2 Cannot Accept Mentor 1's Request
+POST http://localhost:5000/api/mentor/guidance-requests/9/accept
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJtZW50b3JfaWQiOjQsImVtYWlsIjoidGVzdG1lbnRvcjJAZ21haWwuY29tIiwicm9sZSI6Im1lbnRvciIsImlhdCI6MTc4ODYyNjkwNCwiZXhwIjoxNzg4NjMwNTA0fQ.fQ8J_Nz5WqfutaCSxwxY1QfjGcu5MvY9RW826zkKDd0
+
+
+Content-Type: application/json
+
+### Security Test - Mentor 2 Cannot Accept Mentor 1's Request
+POST http://localhost:5000/api/mentor/guidance-requests/9/accept
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJtZW50b3JfaWQiOjQsImVtYWlsIjoidGVzdG1lbnRvcjJAZ21haWwuY29tIiwicm9sZSI6Im1lbnRvciIsImlhdCI6MTc4ODYyNjkwNCwiZXhwIjoxNzg4NjMwNTA0fQ.fQ8J_Nz5WqfutaCSxwxY1QfjGcu5MvY9RW826zkKDd0
+Content-Type: application/json
+
+### Security Test - Mentor 2 Cannot Reject Mentor 1's Request
+POST http://localhost:5000/api/mentor/guidance-requests/9/reject
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJtZW50b3JfaWQiOjQsImVtYWlsIjoidGVzdG1lbnRvcjJAZ21haWwuY29tIiwicm9sZSI6Im1lbnRvciIsImlhdCI6MTc4ODYyNjkwNCwiZXhwIjoxNzg4NjMwNTA0fQ.fQ8J_Nz5WqfutaCSxwxY1QfjGcu5MvY9RW826zkKDd0
+Content-Type: application/json
+
+### Valid Test - Mentor 1 Accepts Own Request
+POST http://localhost:5000/api/mentor/guidance-requests/9/accept
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJtZW50b3JfaWQiOjIsImVtYWlsIjoibmV3bWVudG9yQGV4YW1wbGUuY29tIiwicm9sZSI6Im1lbnRvciIsImlhdCI6MTc4ODYyNjUwMSwiZXhwIjoxNzg4NjMwMTAxfQ.bak9reWY626OdMgerO5qOQjiTGOB7nznDm9xyzsmmCw
+Content-Type: application/json
+
+### Verify Guidance Acceptance Notification
+GET http://localhost:5000/api/notifications
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdHVkZW50X2lkIjoyLCJlbWFpbCI6Im5ld3N0dWRlbnRAZXhhbXBsZS5jb20iLCJyb2xlIjoic3R1ZGVudCIsImlhdCI6MTc4ODYyODg1MiwiZXhwIjoxNzg4NjMyNDUyfQ.mHAMNOATKIeQGqeSLrUFB8AWKS2flqOymM0y9h06-Gw
+
+### Student - View My Guidance Requests
+GET http://localhost:5000/api/student/guidance-requests
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdHVkZW50X2lkIjoyLCJlbWFpbCI6Im5ld3N0dWRlbnRAZXhhbXBsZS5jb20iLCJyb2xlIjoic3R1ZGVudCIsImlhdCI6MTc4ODY5MjM4MiwiZXhwIjoxNzg4Njk1OTgyfQ._Fmxjb44W9sU01YCl4kaHwqh1vSoH2p9hQpFl_I-8Aw
+
+### Browse Ideas
+GET http://localhost:5000/api/ideas
+
+### Check Privacy Settings
+GET http://localhost:5000/api/privacy-settings
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdHVkZW50X2lkIjoyLCJlbWFpbCI6Im5ld3N0dWRlbnRAZXhhbXBsZS5jb20iLCJyb2xlIjoic3R1ZGVudCIsImlhdCI6MTc4ODY5MjM4MiwiZXhwIjoxNzg4Njk1OTgyfQ._Fmxjb44W9sU01YCl4kaHwqh1vSoH2p9hQpFl_I-8Aw
+
+### ideas
+GET http://localhost:5000/api/ideas
+
+### Get Teams
+GET http://localhost:5000/api/teams
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdHVkZW50X2lkIjoyLCJlbWFpbCI6Im5ld3N0dWRlbnRAZXhhbXBsZS5jb20iLCJyb2xlIjoic3R1ZGVudCIsImlhdCI6MTc4ODY5MjM4MiwiZXhwIjoxNzg4Njk1OTgyfQ._Fmxjb44W9sU01YCl4kaHwqh1vSoH2p9hQpFl_I-8Aw
+
+### Get Team Members
+GET http://localhost:5000/api/team-members
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdHVkZW50X2lkIjoyLCJlbWFpbCI6Im5ld3N0dWRlbnRAZXhhbXBsZS5jb20iLCJyb2xlIjoic3R1ZGVudCIsImlhdCI6MTc4ODY5MjM4MiwiZXhwIjoxNzg4Njk1OTgyfQ._Fmxjb44W9sU01YCl4kaHwqh1vSoH2p9hQpFl_I-8Aw
+
+### Get Team 4 Members
+GET http://localhost:5000/api/teams/4/members
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdHVkZW50X2lkIjoyLCJlbWFpbCI6Im5ld3N0dWRlbnRAZXhhbXBsZS5jb20iLCJyb2xlIjoic3R1ZGVudCIsImlhdCI6MTc4ODY5MjM4MiwiZXhwIjoxNzg4Njk1OTgyfQ._Fmxjb44W9sU01YCl4kaHwqh1vSoH2p9hQpFl_I-8Aw
+
+### Get My Teams
+GET http://localhost:5000/api/student/teams
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdHVkZW50X2lkIjoyLCJlbWFpbCI6Im5ld3N0dWRlbnRAZXhhbXBsZS5jb20iLCJyb2xlIjoic3R1ZGVudCIsImlhdCI6MTc4ODY5MjM4MiwiZXhwIjoxNzg4Njk1OTgyfQ._Fmxjb44W9sU01YCl4kaHwqh1vSoH2p9hQpFl_I-8Aw
+
+### Get Team 4 Details
+GET http://localhost:5000/api/teams/4
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdHVkZW50X2lkIjoyLCJlbWFpbCI6Im5ld3N0dWRlbnRAZXhhbXBsZS5jb20iLCJyb2xlIjoic3R1ZGVudCIsImlhdCI6MTc4ODY5MjM4MiwiZXhwIjoxNzg4Njk1OTgyfQ._Fmxjb44W9sU01YCl4kaHwqh1vSoH2p9hQpFl_I-8Aw
+
+### Get Team 4 Progress
+GET http://localhost:5000/api/teams/4/progress
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdHVkZW50X2lkIjoyLCJlbWFpbCI6Im5ld3N0dWRlbnRAZXhhbXBsZS5jb20iLCJyb2xlIjoic3R1ZGVudCIsImlhdCI6MTc4ODY5MjM4MiwiZXhwIjoxNzg4Njk1OTgyfQ._Fmxjb44W9sU01YCl4kaHwqh1vSoH2p9hQpFl_I-8Aw
+
+### Test Invalid Feedback Rating
+POST http://localhost:5000/api/feedback
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJtZW50b3JfaWQiOjIsImVtYWlsIjoibmV3bWVudG9yQGV4YW1wbGUuY29tIiwicm9sZSI6Im1lbnRvciIsImlhdCI6MTc4ODY5MzI2MywiZXhwIjoxNzg4Njk2ODYzfQ.1vs_H5fwxBnnDC2nNQlfOLMf6DVM0u-y75JWfkzKPMA
+
+Content-Type: application/json
+
+{
+    "team_id": 4,
+    "comments": "Testing invalid rating",
+    "suggestions": "Testing validation",
+    "rating": 10
+}
+### Test Invalid Feedback Rating
+POST http://localhost:5000/api/feedback
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJtZW50b3JfaWQiOjIsImVtYWlsIjoibmV3bWVudG9yQGV4YW1wbGUuY29tIiwicm9sZSI6Im1lbnRvciIsImlhdCI6MTc4ODY5MzI2MywiZXhwIjoxNzg4Njk2ODYzfQ.1vs_H5fwxBnnDC2nNQlfOLMf6DVM0u-y75JWfkzKPMA
+Content-Type: application/json
+
+{
+    "team_id": 4,
+    "comments": "Testing invalid rating",
+    "suggestions": "Testing validation",
+    "rating": 10
+}
+
+### Test Invalid Progress Percentage
+POST http://localhost:5000/api/progress
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdHVkZW50X2lkIjoyLCJlbWFpbCI6Im5ld3N0dWRlbnRAZXhhbXBsZS5jb20iLCJyb2xlIjoic3R1ZGVudCIsImlhdCI6MTc4ODY5MjM4MiwiZXhwIjoxNzg4Njk1OTgyfQ._Fmxjb44W9sU01YCl4kaHwqh1vSoH2p9hQpFl_I-8Aw
+Content-Type: application/json
+
+{
+    "team_id": 4,
+    "progress_description": "Testing invalid progress",
+    "progress_percentage": 150
+}
+### Test Missing Idea Title
+POST http://localhost:5000/api/ideas
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdHVkZW50X2lkIjoyLCJlbWFpbCI6Im5ld3N0dWRlbnRAZXhhbXBsZS5jb20iLCJyb2xlIjoic3R1ZGVudCIsImlhdCI6MTc4ODY5MjM4MiwiZXhwIjoxNzg4Njk1OTgyfQ._Fmxjb44W9sU01YCl4kaHwqh1vSoH2p9hQpFl_I-8Aw
+Content-Type: application/json
+
+{
+    "description": "Testing required field validation",
+    "category": "Technology",
+    "requiredSkills": ["Java"],
+    "technologyStack": ["Node.js"],
+    "problemStatement": "Testing validation",
+    "expectedOutcome": "Request should be rejected",
+    "status": "Open"
+}
+
+### Test Missing Idea Title
+POST http://localhost:5000/api/ideas
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdHVkZW50X2lkIjoyLCJlbWFpbCI6Im5ld3N0dWRlbnRAZXhhbXBsZS5jb20iLCJyb2xlIjoic3R1ZGVudCIsImlhdCI6MTc4ODY5MjM4MiwiZXhwIjoxNzg4Njk1OTgyfQ._Fmxjb44W9sU01YCl4kaHwqh1vSoH2p9hQpFl_I-8Aw
+Content-Type: application/json
+
+{
+    "description": "Testing required field validation",
+    "category": "Technology",
+    "requiredSkills": ["Java"],
+    "technologyStack": ["Node.js"],
+    "problemStatement": "Testing validation",
+    "expectedOutcome": "Request should be rejected",
+    "status": "Open"
+
+}
+
+### Test Invalid Idea ID
+POST http://localhost:5000/api/privacy-settings
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdHVkZW50X2lkIjoyLCJlbWFpbCI6Im5ld3N0dWRlbnRAZXhhbXBsZS5jb20iLCJyb2xlIjoic3R1ZGVudCIsImlhdCI6MTc4ODY5MjM4MiwiZXhwIjoxNzg4Njk1OTgyfQ._Fmxjb44W9sU01YCl4kaHwqh1vSoH2p9hQpFl_I-8Aw
+Content-Type: application/json
+
+
+{
+    "idea_id": "invalid-id",
+    "visibility": "Private"
+}
+
+### Test Invalid Mentor Reference
+POST http://localhost:5000/api/collaboration-requests
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdHVkZW50X2lkIjoyLCJlbWFpbCI6Im5ld3N0dWRlbnRAZXhhbXBsZS5jb20iLCJyb2xlIjoic3R1ZGVudCIsImlhdCI6MTc4ODY5MjM4MiwiZXhwIjoxNzg4Njk1OTgyfQ._Fmxjb44W9sU01YCl4kaHwqh1vSoH2p9hQpFl_I-8Aw
+Content-Type: application/json
+
+{
+    "idea_id": "6a9071587a589410c55d9de8",
+    "mentor_id": 99999,
+    "request_message": "Testing invalid mentor reference"
+}
+
+### Test Guidance Request Idea Ownership
+POST http://localhost:5000/api/collaboration-requests
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdHVkZW50X2lkIjoyLCJlbWFpbCI6Im5ld3N0dWRlbnRAZXhhbXBsZS5jb20iLCJyb2xlIjoic3R1ZGVudCIsImlhdCI6MTc4ODY5MjM4MiwiZXhwIjoxNzg4Njk1OTgyfQ._Fmxjb44W9sU01YCl4kaHwqh1vSoH2p9hQpFl_I-8Aw
+Content-Type: application/json
+
+{
+    "idea_id": "6a9071587a589410c55d9de8",
+    "mentor_id": 2,
+    "request_message": "Testing idea ownership validation"
+}
+###request processing
+GET http://localhost:5000/api/mentor/guidance-requests
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJtZW50b3JfaWQiOjIsImVtYWlsIjoibmV3bWVudG9yQGV4YW1wbGUuY29tIiwicm9sZSI6Im1lbnRvciIsImlhdCI6MTc4ODY5MzI2MywiZXhwIjoxNzg4Njk2ODYzfQ.1vs_H5fwxBnnDC2nNQlfOLMf6DVM0u-y75JWfkzKPMA
+
+###requestp
+POST http://localhost:5000/api/mentor/guidance-requests/5/accept
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJtZW50b3JfaWQiOjIsImVtYWlsIjoibmV3bWVudG9yQGV4YW1wbGUuY29tIiwicm9sZSI6Im1lbnRvciIsImlhdCI6MTc4ODY5MzI2MywiZXhwIjoxNzg4Njk2ODYzfQ.1vs_H5fwxBnnDC2nNQlfOLMf6DVM0u-y75JWfkzKPMA
+Content-Type: application/json
+
+{}
+
+### notif test
+GET http://localhost:5000/api/notifications
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdHVkZW50X2lkIjoyLCJlbWFpbCI6Im5ld3N0dWRlbnRAZXhhbXBsZS5jb20iLCJyb2xlIjoic3R1ZGVudCIsImlhdCI6MTc4ODY5NjMzMywiZXhwIjoxNzg4Njk5OTMzfQ.y0rQ8rOGE-_TZkPyaDapfGNqlCBc0n8r9UuFEnhmKMU
+
+#### Mark Notification as Read
+PUT http://localhost:5000/api/notifications/NOTIFICATION_ID/read
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdHVkZW50X2lkIjoyLCJlbWFpbCI6Im5ld3N0dWRlbnRAZXhhbXBsZS5jb20iLCJyb2xlIjoic3R1ZGVudCIsImlhdCI6MTc4ODY5NjMzMywiZXhwIjoxNzg4Njk5OTMzfQ.y0rQ8rOGE-_TZkPyaDapfGNqlCBc0n8r9UuFEnhmKMU
+
+##### Mark Notification as Read
+PUT http://localhost:5000/api/notifications/3/read
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdHVkZW50X2lkIjoyLCJlbWFpbCI6Im5ld3N0dWRlbnRAZXhhbXBsZS5jb20iLCJyb2xlIjoic3R1ZGVudCIsImlhdCI6MTc4ODY5NjMzMywiZXhwIjoxNzg4Njk5OTMzfQ.y0rQ8rOGE-_TZkPyaDapfGNqlCBc0n8r9UuFEnhmKMU
+
+###
+PUT http://localhost:5000/api/notifications/read-all
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdHVkZW50X2lkIjoyLCJlbWFpbCI6Im5ld3N0dWRlbnRAZXhhbXBsZS5jb20iLCJyb2xlIjoic3R1ZGVudCIsImlhdCI6MTc4ODY5NjMzMywiZXhwIjoxNzg4Njk5OTMzfQ.y0rQ8rOGE-_TZkPyaDapfGNqlCBc0n8r9UuFEnhmKMU
+###
+GET http://localhost:5000/api/student/teams
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdHVkZW50X2lkIjoyLCJlbWFpbCI6Im5ld3N0dWRlbnRAZXhhbXBsZS5jb20iLCJyb2xlIjoic3R1ZGVudCIsImlhdCI6MTc4ODY5NjMzMywiZXhwIjoxNzg4Njk5OTMzfQ.y0rQ8rOGE-_TZkPyaDapfGNqlCBc0n8r9UuFEnhmKMU
+### Get Team 4 Details
+GET http://localhost:5000/api/teams/4
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdHVkZW50X2lkIjoyLCJlbWFpbCI6Im5ld3N0dWRlbnRAZXhhbXBsZS5jb20iLCJyb2xlIjoic3R1ZGVudCIsImlhdCI6MTc4ODY5NjMzMywiZXhwIjoxNzg4Njk5OTMzfQ.y0rQ8rOGE-_TZkPyaDapfGNqlCBc0n8r9UuFEnhmKMU
+### Test Progress Update
+POST http://localhost:5000/api/progress
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdHVkZW50X2lkIjoyLCJlbWFpbCI6Im5ld3N0dWRlbnRAZXhhbXBsZS5jb20iLCJyb2xlIjoic3R1ZGVudCIsImlhdCI6MTc4ODY5NjMzMywiZXhwIjoxNzg4Njk5OTMzfQ.y0rQ8rOGE-_TZkPyaDapfGNqlCBc0n8r9UuFEnhmKMU
+Content-Type: application/json
+
+{
+    "team_id": 4,
+    "progress_description": "Completed initial project implementation and testing.",
+    "progress_percentage": 60
+}
+### Get Team 4 Progress
+GET http://localhost:5000/api/teams/4/progress
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdHVkZW50X2lkIjoyLCJlbWFpbCI6Im5ld3N0dWRlbnRAZXhhbXBsZS5jb20iLCJyb2xlIjoic3R1ZGVudCIsImlhdCI6MTc4ODY5NjMzMywiZXhwIjoxNzg4Njk5OTMzfQ.y0rQ8rOGE-_TZkPyaDapfGNqlCBc0n8r9UuFEnhmKMU
+
+###
+GET http://localhost:5000/api/student/guidance-requests
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdHVkZW50X2lkIjoyLCJlbWFpbCI6Im5ld3N0dWRlbnRAZXhhbXBsZS5jb20iLCJyb2xlIjoic3R1ZGVudCIsImlhdCI6MTc4ODY5NjMzMywiZXhwIjoxNzg4Njk5OTMzfQ.y0rQ8rOGE-_TZkPyaDapfGNqlCBc0n8r9UuFEnhmKMU
+###
+GET http://localhost:5000/api/student/feedback
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdHVkZW50X2lkIjoyLCJlbWFpbCI6Im5ld3N0dWRlbnRAZXhhbXBsZS5jb20iLCJyb2xlIjoic3R1ZGVudCIsImlhdCI6MTc4ODY5NjMzMywiZXhwIjoxNzg4Njk5OTMzfQ.y0rQ8rOGE-_TZkPyaDapfGNqlCBc0n8r9UuFEnhmKMU
+### Mentor 2 Login
+POST http://localhost:5000/api/mentor-login
+Content-Type: application/json
+
+{
+    "email": "testmentor2@gmail.com",
+    "password": "Test@12345"
+}
+### Mentor 2 - Browse Ideas
+GET http://localhost:5000/api/ideas
+Authorization: Bearer YOUR_MENTOR_TOKEN
+### Mentor 2 - Get Guidance Requests
+GET http://localhost:5000/api/mentor/guidance-requests
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJtZW50b3JfaWQiOjQsImVtYWlsIjoidGVzdG1lbnRvcjJAZ21haWwuY29tIiwicm9sZSI6Im1lbnRvciIsImlhdCI6MTc4ODY5NzEzOCwiZXhwIjoxNzg4NzAwNzM4fQ.LnlWew-yUh1zfy_LEvwblyW4TzrkYtsGkGQ51GwecRo
+###
+GET http://localhost:5000/api/ideas
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJtZW50b3JfaWQiOjQsImVtYWlsIjoidGVzdG1lbnRvcjJAZ21haWwuY29tIiwicm9sZSI6Im1lbnRvciIsImlhdCI6MTc4ODY5NzAyOCwiZXhwIjoxNzg4NzAwNjI4fQ.uemGRNAnrWGTNu-GOd7T06efzv89sqfttsWllgrHtbo
+### Student 2 - Create Collaboration Request
+POST http://localhost:5000/api/collaboration-requests
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdHVkZW50X2lkIjoyLCJlbWFpbCI6Im5ld3N0dWRlbnRAZXhhbXBsZS5jb20iLCJyb2xlIjoic3R1ZGVudCIsImlhdCI6MTc4ODY5NjMzMywiZXhwIjoxNzg4Njk5OTMzfQ.y0rQ8rOGE-_TZkPyaDapfGNqlCBc0n8r9UuFEnhmKMU
+Content-Type: application/json
+
+{
+  "idea_id": "6a9071587a589410c55d9de8",
+  "mentor_id": 4,
+  "request_message": "I would like your guidance on this project."
+}
+
+###
+GET http://localhost:5000/api/mentor/guidance-requests
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJtZW50b3JfaWQiOjQsImVtYWlsIjoidGVzdG1lbnRvcjJAZ21haWwuY29tIiwicm9sZSI6Im1lbnRvciIsImlhdCI6MTc4ODY5NzAyOCwiZXhwIjoxNzg4NzAwNjI4fQ.uemGRNAnrWGTNu-GOd7T06efzv89sqfttsWllgrHtbo
+
+###
+POST http://localhost:5000/api/mentor/guidance-requests/13/accept
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJtZW50b3JfaWQiOjQsImVtYWlsIjoidGVzdG1lbnRvcjJAZ21haWwuY29tIiwicm9sZSI6Im1lbnRvciIsImlhdCI6MTc4ODY5NzAyOCwiZXhwIjoxNzg4NzAwNjI4fQ.uemGRNAnrWGTNu-GOd7T06efzv89sqfttsWllgrHtbo
+
+###
+GET http://localhost:5000/api/student/guidance-requests
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdHVkZW50X2lkIjoyLCJlbWFpbCI6Im5ld3N0dWRlbnRAZXhhbXBsZS5jb20iLCJyb2xlIjoic3R1ZGVudCIsImlhdCI6MTc4ODY5NjMzMywiZXhwIjoxNzg4Njk5OTMzfQ.y0rQ8rOGE-_TZkPyaDapfGNqlCBc0n8r9UuFEnhmKMU
+###
+GET http://localhost:5000/api/notifications
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdHVkZW50X2lkIjoyLCJlbWFpbCI6Im5ld3N0dWRlbnRAZXhhbXBsZS5jb20iLCJyb2xlIjoic3R1ZGVudCIsImlhdCI6MTc4ODY5NjMzMywiZXhwIjoxNzg4Njk5OTMzfQ.y0rQ8rOGE-_TZkPyaDapfGNqlCBc0n8r9UuFEnhmKMU
+
+###
+POST http://localhost:5000/api/collaboration-requests
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdHVkZW50X2lkIjoyLCJlbWFpbCI6Im5ld3N0dWRlbnRAZXhhbXBsZS5jb20iLCJyb2xlIjoic3R1ZGVudCIsImlhdCI6MTc4ODY5NjMzMywiZXhwIjoxNzg4Njk5OTMzfQ.y0rQ8rOGE-_TZkPyaDapfGNqlCBc0n8r9UuFEnhmKMU
+Content-Type: application/json
+
+{
+  "idea_id": "6a9071587a589410c55d9de8",
+  "mentor_id": 4,
+  "request_message": "Testing the guidance rejection flow."
+}
+
+###
+POST http://localhost:5000/api/mentor/guidance-requests/14/reject
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJtZW50b3JfaWQiOjQsImVtYWlsIjoidGVzdG1lbnRvcjJAZ21haWwuY29tIiwicm9sZSI6Im1lbnRvciIsImlhdCI6MTc4ODY5NzAyOCwiZXhwIjoxNzg4NzAwNjI4fQ.uemGRNAnrWGTNu-GOd7T06efzv89sqfttsWllgrHtbo
+###
+GET http://localhost:5000/api/student/guidance-requests
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdHVkZW50X2lkIjoyLCJlbWFpbCI6Im5ld3N0dWRlbnRAZXhhbXBsZS5jb20iLCJyb2xlIjoic3R1ZGVudCIsImlhdCI6MTc4ODY5NjMzMywiZXhwIjoxNzg4Njk5OTMzfQ.y0rQ8rOGE-_TZkPyaDapfGNqlCBc0n8r9UuFEnhmKMU
+### Verify Guidance Rejection Notification
+GET http://localhost:5000/api/notifications
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdHVkZW50X2lkIjoyLCJlbWFpbCI6Im5ld3N0dWRlbnRAZXhhbXBsZS5jb20iLCJyb2xlIjoic3R1ZGVudCIsImlhdCI6MTc4ODY5NjMzMywiZXhwIjoxNzg4Njk5OTMzfQ.y0rQ8rOGE-_TZkPyaDapfGNqlCBc0n8r9UuFEnhmKMU
+###
+POST http://localhost:5000/api/feedback
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJtZW50b3JfaWQiOjQsImVtYWlsIjoidGVzdG1lbnRvcjJAZ21haWwuY29tIiwicm9sZSI6Im1lbnRvciIsImlhdCI6MTc4ODY5NzAyOCwiZXhwIjoxNzg4NzAwNjI4fQ.uemGRNAnrWGTNu-GOd7T06efzv89sqfttsWllgrHtbo
+Content-Type: application/json
+
+{
+  "team_id": 4,
+  "comments": "The project idea is clear and practical.",
+  "suggestions": "Consider adding real-time monitoring features.",
+  "rating": 5
+}
+### Verify Feedback Submission
+GET http://localhost:5000/api/student/feedback
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdHVkZW50X2lkIjoyLCJlbWFpbCI6Im5ld3N0dWRlbnRAZXhhbXBsZS5jb20iLCJyb2xlIjoic3R1ZGVudCIsImlhdCI6MTc4ODY5NjMzMywiZXhwIjoxNzg4Njk5OTMzfQ.y0rQ8rOGE-_TZkPyaDapfGNqlCBc0n8r9UuFEnhmKMU
+###
+GET http://localhost:5000/api/notifications
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdHVkZW50X2lkIjoyLCJlbWFpbCI6Im5ld3N0dWRlbnRAZXhhbXBsZS5jb20iLCJyb2xlIjoic3R1ZGVudCIsImlhdCI6MTc4ODY5NjMzMywiZXhwIjoxNzg4Njk5OTMzfQ.y0rQ8rOGE-_TZkPyaDapfGNqlCBc0n8r9UuFEnhmKMU
+
+###
+DELETE http://localhost:5000/api/test-cleanup
+
+### Server Health
+GET http://localhost:5000/
+
+### Student Login
+POST http://localhost:5000/api/login
+Content-Type: application/json
+
+{
+    "email": "newstudent@example.com",
+    "password": "your_student_password"
+}
+
+### Student Teams
+GET http://localhost:5000/api/student/teams
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdHVkZW50X2lkIjoyLCJlbWFpbCI6Im5ld3N0dWRlbnRAZXhhbXBsZS5jb20iLCJyb2xlIjoic3R1ZGVudCIsImlhdCI6MTc4ODY5OTEwOSwiZXhwIjoxNzg4NzAyNzA5fQ._7ZIXgLZBydcPb-liMOO8cFuGHldBjfuNe8V89eWlhc
+
+### Team 4 Details
+GET http://localhost:5000/api/teams/4
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdHVkZW50X2lkIjoyLCJlbWFpbCI6Im5ld3N0dWRlbnRAZXhhbXBsZS5jb20iLCJyb2xlIjoic3R1ZGVudCIsImlhdCI6MTc4ODY5OTEwOSwiZXhwIjoxNzg4NzAyNzA5fQ._7ZIXgLZBydcPb-liMOO8cFuGHldBjfuNe8V89eWlhc
+
+### Submit Progress
+POST http://localhost:5000/api/progress
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdHVkZW50X2lkIjoyLCJlbWFpbCI6Im5ld3N0dWRlbnRAZXhhbXBsZS5jb20iLCJyb2xlIjoic3R1ZGVudCIsImlhdCI6MTc4ODY5OTEwOSwiZXhwIjoxNzg4NzAyNzA5fQ._7ZIXgLZBydcPb-liMOO8cFuGHldBjfuNe8V89eWlhc
+Content-Type: application/json
+
+{
+    "team_id": 4,
+    "progress_description": "Final backend verification",
+    "progress_percentage": 70
+}
+
+### Team 4 Progress
+GET http://localhost:5000/api/teams/4/progress
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdHVkZW50X2lkIjoyLCJlbWFpbCI6Im5ld3N0dWRlbnRAZXhhbXBsZS5jb20iLCJyb2xlIjoic3R1ZGVudCIsImlhdCI6MTc4ODY5OTEwOSwiZXhwIjoxNzg4NzAyNzA5fQ._7ZIXgLZBydcPb-liMOO8cFuGHldBjfuNe8V89eWlhc
+
+### Student Guidance Requests
+GET http://localhost:5000/api/student/guidance-requests
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdHVkZW50X2lkIjoyLCJlbWFpbCI6Im5ld3N0dWRlbnRAZXhhbXBsZS5jb20iLCJyb2xlIjoic3R1ZGVudCIsImlhdCI6MTc4ODY5OTEwOSwiZXhwIjoxNzg4NzAyNzA5fQ._7ZIXgLZBydcPb-liMOO8cFuGHldBjfuNe8V89eWlhc
+
+### Student Feedback
+GET http://localhost:5000/api/student/feedback
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdHVkZW50X2lkIjoyLCJlbWFpbCI6Im5ld3N0dWRlbnRAZXhhbXBsZS5jb20iLCJyb2xlIjoic3R1ZGVudCIsImlhdCI6MTc4ODY5OTEwOSwiZXhwIjoxNzg4NzAyNzA5fQ._7ZIXgLZBydcPb-liMOO8cFuGHldBjfuNe8V89eWlhc
+
+### Student Notifications
+GET http://localhost:5000/api/notifications
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdHVkZW50X2lkIjoyLCJlbWFpbCI6Im5ld3N0dWRlbnRAZXhhbXBsZS5jb20iLCJyb2xlIjoic3R1ZGVudCIsImlhdCI6MTc4ODY5OTEwOSwiZXhwIjoxNzg4NzAyNzA5fQ._7ZIXgLZBydcPb-liMOO8cFuGHldBjfuNe8V89eWlhc
+
+### Mark Notification Read
+PUT http://localhost:5000/api/notifications/9/read
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdHVkZW50X2lkIjoyLCJlbWFpbCI6Im5ld3N0dWRlbnRAZXhhbXBsZS5jb20iLCJyb2xlIjoic3R1ZGVudCIsImlhdCI6MTc4ODY5OTEwOSwiZXhwIjoxNzg4NzAyNzA5fQ._7ZIXgLZBydcPb-liMOO8cFuGHldBjfuNe8V89eWlhc
+
+### Verify Notification Read Status
+GET http://localhost:5000/api/notifications
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdHVkZW50X2lkIjoyLCJlbWFpbCI6Im5ld3N0dWRlbnRAZXhhbXBsZS5jb20iLCJyb2xlIjoic3R1ZGVudCIsImlhdCI6MTc4ODY5OTEwOSwiZXhwIjoxNzg4NzAyNzA5fQ._7ZIXgLZBydcPb-liMOO8cFuGHldBjfuNe8V89eWlhc
+
+### Mark All Notifications Read
+PUT http://localhost:5000/api/notifications/read-all
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdHVkZW50X2lkIjoyLCJlbWFpbCI6Im5ld3N0dWRlbnRAZXhhbXBsZS5jb20iLCJyb2xlIjoic3R1ZGVudCIsImlhdCI6MTc4ODY5OTEwOSwiZXhwIjoxNzg4NzAyNzA5fQ._7ZIXgLZBydcPb-liMOO8cFuGHldBjfuNe8V89eWlhc
+
+### Verify All Notifications Read
+GET http://localhost:5000/api/notifications
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdHVkZW50X2lkIjoyLCJlbWFpbCI6Im5ld3N0dWRlbnRAZXhhbXBsZS5jb20iLCJyb2xlIjoic3R1ZGVudCIsImlhdCI6MTc4ODY5OTEwOSwiZXhwIjoxNzg4NzAyNzA5fQ._7ZIXgLZBydcPb-liMOO8cFuGHldBjfuNe8V89eWlhc
+
+### Student Privacy Settings
+GET http://localhost:5000/api/privacy-settings
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdHVkZW50X2lkIjoyLCJlbWFpbCI6Im5ld3N0dWRlbnRAZXhhbXBsZS5jb20iLCJyb2xlIjoic3R1ZGVudCIsImlhdCI6MTc4ODY5OTEwOSwiZXhwIjoxNzg4NzAyNzA5fQ._7ZIXgLZBydcPb-liMOO8cFuGHldBjfuNe8V89eWlhc
+
+### Mentor Login
+POST http://localhost:5000/api/login
+Content-Type: application/json
+
+{
+    "email": "testmentor2@gmail.com",
+    "password": "Test@12345"
+}
+
+### Mentor Browse Ideas
+GET http://localhost:5000/api/ideas
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJtZW50b3JfaWQiOjIsImVtYWlsIjoibmV3bWVudG9yQGV4YW1wbGUuY29tIiwicm9sZSI6Im1lbnRvciIsImlhdCI6MTc4ODY5OTUxMywiZXhwIjoxNzg4NzAzMTEzfQ.CY9CINZPipOq_cwg3DgOk__IkbCuAGJ8qRbG6TY-N0k
+
+### Mentor View Feedback
+GET http://localhost:5000/api/feedback
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJtZW50b3JfaWQiOjIsImVtYWlsIjoibmV3bWVudG9yQGV4YW1wbGUuY29tIiwicm9sZSI6Im1lbnRvciIsImlhdCI6MTc4ODY5OTUxMywiZXhwIjoxNzg4NzAzMTEzfQ.CY9CINZPipOq_cwg3DgOk__IkbCuAGJ8qRbG6TY-N0k
+
+### Mentor View Guidance Requests
+GET http://localhost:5000/api/mentor/guidance-requests
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJtZW50b3JfaWQiOjIsImVtYWlsIjoibmV3bWVudG9yQGV4YW1wbGUuY29tIiwicm9sZSI6Im1lbnRvciIsImlhdCI6MTc4ODY5OTUxMywiZXhwIjoxNzg4NzAzMTEzfQ.CY9CINZPipOq_cwg3DgOk__IkbCuAGJ8qRbG6TY-N0k
+
+### Mentor Accept Pending Guidance Request
+POST http://localhost:5000/api/mentor/guidance-requests/12/accept
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJtZW50b3JfaWQiOjIsImVtYWlsIjoibmV3bWVudG9yQGV4YW1wbGUuY29tIiwicm9sZSI6Im1lbnRvciIsImlhdCI6MTc4ODY5OTUxMywiZXhwIjoxNzg4NzAzMTEzfQ.CY9CINZPipOq_cwg3DgOk__IkbCuAGJ8qRbG6TY-N0k
+
+### Verify Accepted Guidance Request
+GET http://localhost:5000/api/mentor/guidance-requests
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJtZW50b3JfaWQiOjIsImVtYWlsIjoibmV3bWVudG9yQGV4YW1wbGUuY29tIiwicm9sZSI6Im1lbnRvciIsImlhdCI6MTc4ODY5OTUxMywiZXhwIjoxNzg4NzAzMTEzfQ.CY9CINZPipOq_cwg3DgOk__IkbCuAGJ8qRbG6TY-N0k
+
+### Verify Guidance Acceptance Notification
+GET http://localhost:5000/api/notifications
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdHVkZW50X2lkIjoyLCJlbWFpbCI6Im5ld3N0dWRlbnRAZXhhbXBsZS5jb20iLCJyb2xlIjoic3R1ZGVudCIsImlhdCI6MTc4ODY5OTEwOSwiZXhwIjoxNzg4NzAyNzA5fQ._7ZIXgLZBydcPb-liMOO8cFuGHldBjfuNe8V89eWlhc
+
+### Mentor Submit Feedback
+POST http://localhost:5000/api/feedback
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJtZW50b3JfaWQiOjIsImVtYWlsIjoibmV3bWVudG9yQGV4YW1wbGUuY29tIiwicm9sZSI6Im1lbnRvciIsImlhdCI6MTc4ODY5OTUxMywiZXhwIjoxNzg4NzAzMTEzfQ.CY9CINZPipOq_cwg3DgOk__IkbCuAGJ8qRbG6TY-N0k
+Content-Type: application/json
+
+{
+    "team_id": 2,
+    "comments": "The team is progressing well after receiving guidance.",
+    "suggestions": "Continue improving the API documentation and testing.",
+    "rating": 5
+}
+
+### Verify New Feedback Notification
+GET http://localhost:5000/api/notifications
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdHVkZW50X2lkIjoyLCJlbWFpbCI6Im5ld3N0dWRlbnRAZXhhbXBsZS5jb20iLCJyb2xlIjoic3R1ZGVudCIsImlhdCI6MTc4ODY5OTEwOSwiZXhwIjoxNzg4NzAyNzA5fQ._7ZIXgLZBydcPb-liMOO8cFuGHldBjfuNe8V89eWlhc
+
+### Verify New Feedback
+GET http://localhost:5000/api/feedback
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJtZW50b3JfaWQiOjIsImVtYWlsIjoibmV3bWVudG9yQGV4YW1wbGUuY29tIiwicm9sZSI6Im1lbnRvciIsImlhdCI6MTc4ODY5OTUxMywiZXhwIjoxNzg4NzAzMTEzfQ.CY9CINZPipOq_cwg3DgOk__IkbCuAGJ8qRbG6TY-N0k
